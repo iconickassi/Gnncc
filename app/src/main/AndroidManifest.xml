@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.agy"
-    android:versionCode="17"
-    android:versionName="2.4.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- targetSdk 28 is REQUIRED: Android 10+ (W^X) only allows exec of a binary
-         from the app data dir when the app targets API <= 28. The core + glibc
-         loader live in files/runtime/bin and are exec'd directly. -->
-    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28" />
+    <!-- targetSdk 28 is configured in app/build.gradle.kts: Android 10+ (W^X)
+         only allows exec of a binary from the app data dir when targeting API <= 28. -->
 
     <queries>
         <intent>
@@ -50,7 +45,6 @@
         android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
-        android:extractNativeLibs="true"
         android:usesCleartextTraffic="true"
         android:requestLegacyExternalStorage="true"
         android:networkSecurityConfig="@xml/network_security_config"
